@@ -1,0 +1,45 @@
+﻿<section class="about">
+  <div class="about-hero">
+    <h1>Welcome to Coffee & Bakery</h1>
+    <p class="subtitle">Our story is simple: fresh coffee, warm pastries, and a cozy morning ritual.</p>
+  </div>
+
+  <div class="about-main-content">
+    <div class="about-text-section">
+      <h2>About Coffee & Bakery</h2>
+      <p>
+        Coffee & Bakery is a special place where passion and flavor come together. We believe that great coffee is not just a drink, but a full experience. Every morning, we carefully choose quality beans, grind them with care, and prepare a perfect cup for you.
+      </p>
+      <p>
+        Alongside our coffee, our pastries are baked fresh each morning with care and warmth. From a soft croissant to a golden cookie or a fluffy cupcake, every item is made by hand with love.
+      </p>
+    </div>
+
+    <div class="about-bean-image">
+      <img [src]="coffeeBeanImage" alt="Coffee beans" class="bean-image" (error)="$event.target.src = 'assets/images/no-image.svg'">
+    </div>
+  </div>
+
+  <div class="about-values">
+    <div class="value-item">
+      <span class="value-emoji">☕</span>
+      <h4>Quality Coffee</h4>
+      <p>Carefully selected beans and a precise brewing process</p>
+    </div>
+    <div class="value-item">
+      <span class="value-emoji">🌿</span>
+      <h4>Fresh and Natural</h4>
+      <p>Fresh ingredients with no unnecessary extras</p>
+    </div>
+    <div class="value-item">
+      <span class="value-emoji">❤️</span>
+      <h4>Made with Care</h4>
+      <p>Every pastry and drink is prepared with attention and heart</p>
+    </div>
+  </div>
+
+  <div class="about-cta">
+    <p>Ready to begin? Visit our products page and discover our flavors.</p>
+    <a routerLink="/products" class="cta-button">Explore Products</a>
+  </div>
+</section>

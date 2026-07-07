@@ -1,0 +1,48 @@
+<section class="checkout-page">
+  <div class="checkout-header">
+    <div>
+      <h1>Checkout</h1>
+      <p>Review your order and provide your contact details.</p>
+    </div>
+    <div class="checkout-summary">
+      <span>Items: {{ totalItems }}</span>
+      <span>Total: {{ totalPrice | usdToIls }}</span>
+    </div>
+  </div>
+
+  <form [formGroup]="checkoutForm" (ngSubmit)="submit()" class="checkout-form">
+    <label>
+      Full name
+      <input type="text" formControlName="name" placeholder="Enter your full name">
+      <span class="error" *ngIf="checkoutForm.get('name')?.invalid && checkoutForm.get('name')?.touched">Name is required</span>
+    </label>
+
+    <label>
+      Email
+      <input type="email" formControlName="email" placeholder="example@mail.com">
+      <span class="error" *ngIf="checkoutForm.get('email')?.invalid && checkoutForm.get('email')?.touched">A valid email is required</span>
+    </label>
+
+    <label>
+      Date and time
+      <input type="datetime-local" formControlName="date">
+      <span class="error" *ngIf="checkoutForm.get('date')?.invalid && checkoutForm.get('date')?.touched">Please choose a date and time</span>
+    </label>
+
+    <label>
+      Order notes
+      <textarea formControlName="notes" rows="4" placeholder="Special requests or notes"></textarea>
+    </label>
+
+    <button type="submit" class="submit-btn">Save and send payment</button>
+  </form>
+
+  <div class="success-message" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+
+  <div class="checkout-footer">
+    <a routerLink="/products" class="link-button">Back to products</a>
+    <a routerLink="/user-actions" class="link-button">View activity</a>
+  </div>
+</section>

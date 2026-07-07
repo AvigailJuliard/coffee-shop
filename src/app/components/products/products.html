@@ -1,0 +1,75 @@
+<div class="products-page">
+
+  <div class="page-title">
+    <h1 *ngIf="!currentCategory">Our Menu</h1>
+    <h1 *ngIf="currentCategory">{{ mainCategories | categoryFind:currentCategory }}</h1>
+    <p>Fresh coffee, warm pastries, and sweet moments for every morning.</p>
+  </div>
+
+  <!-- Category selection -->
+  <div class="categories-grid" *ngIf="!currentCategory">
+    <a class="category-box" *ngFor="let option of mainCategories" [routerLink]="['/products', option.key]">
+      <div class="category-header">
+        <span class="category-emoji">{{ option.emoji }}</span>
+        <h2>{{ option.label }}</h2>
+      </div>
+      <p class="category-desc">{{ option.description }}</p>
+    </a>
+  </div>
+
+  <!-- Products list -->
+  <div class="products-section" *ngIf="currentCategory">
+    <div class="category-summary">
+      <p>{{ mainCategories | categoryDesc:currentCategory }}</p>
+      <a routerLink="/products" class="back-link">← Back to categories</a>
+    </div>
+
+    <div class="products-grid">
+      <div class="product-card" *ngFor="let item of displayItems">
+        <div class="card-image-wrapper" (click)="openImageItem(item)">
+          <img [src]="item.imageUrl" [alt]="item.displayName || item.product?.name" class="card-image" (error)="onImageError($event)">
+          <span class="subcategory-badge">{{ item.product?.subcategory || item.displayName || '' }}</span>
+        </div>
+        <div class="card-body">
+          <h3>{{ item.product?.name || item.displayName }}</h3>
+          <p class="card-description">{{ item.description || (item.product ? getShortDescription(item.product) : '') }}</p>
+          <div class="price-row">
+            <span class="price-usd">{{ getDisplayPrice(item) | price }}</span>
+          </div>
+          <div class="card-footer">
+            <button class="action-btn details-btn" (click)="openImageItem(item); $event.stopPropagation()">Details</button>
+            <button class="action-btn add-btn" (click)="onAddToCartFromItem(item); $event.stopPropagation()">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="empty-state" *ngIf="displayItems.length === 0">
+      <p>No items were found in this category.</p>
+    </div>
+  </div>
+
+  <!-- Product detail modal -->
+  <div class="modal-backdrop" *ngIf="selectedProduct || selectedImageItem" (click)="closeProduct()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+      <button class="modal-close" (click)="closeProduct()">×</button>
+      <img [src]="selectedProduct?.imageUrl || selectedImageItem?.imageUrl" [alt]="selectedProduct?.name || selectedImageItem?.displayName" class="modal-image" (error)="onImageError($event)">
+      <div class="modal-body">
+        <span class="modal-badge">{{ selectedProduct?.subcategory || selectedImageItem?.displayName }}</span>
+        <h2>{{ selectedProduct?.name || selectedImageItem?.displayName }}</h2>
+        <p class="modal-description">{{ selectedProduct?.description || selectedImageItem?.description }}</p>
+        <div class="modal-footer">
+          <div class="modal-price-group" *ngIf="selectedProduct || selectedImageItem">
+            <span class="modal-price">{{ getDisplayPrice(selectedProduct || selectedImageItem) | price }}</span>
+          </div>
+          <button class="add-btn" (click)="addSelectedItemToCart(); $event.stopPropagation()">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<aside class="products-sidebar" *ngIf="currentCategory === 'coffee-and-pastry'">
+  <app-cart [compact]="false"></app-cart>
+</aside>

@@ -1,0 +1,40 @@
+<div class="cart-container" [class.compact]="compact">
+
+  <h2 *ngIf="!compact">My Cart</h2>
+  <h3 *ngIf="compact">🛒 My Cart</h3>
+
+  <div class="empty-cart" *ngIf="cartItems.length === 0">
+    <span class="empty-icon">🧺</span>
+    <p>Your cart is empty</p>
+    <a routerLink="/products" class="browse-link" *ngIf="compact">Browse products</a>
+  </div>
+
+  <div class="cart-items" *ngIf="cartItems.length > 0">
+    <div class="cart-item" *ngFor="let item of cartItems">
+      <img [src]="item.product.imageUrl" [alt]="item.product.name" class="item-image">
+
+      <div class="item-info">
+        <span class="item-name">{{ item.product.name }}</span>
+        <span class="item-unit-price">{{ item.product.price | usdToIls }} each</span>
+      </div>
+
+      <div class="quantity-controls">
+        <button (click)="decrease(item.product)" aria-label="Decrease quantity">−</button>
+        <span class="qty">{{ item.quantity }}</span>
+        <button (click)="increase(item.product)" aria-label="Increase quantity">+</button>
+      </div>
+
+      <span class="item-total">{{ (item.product.price * item.quantity) | usdToIls }}</span>
+
+      <button class="remove-btn" (click)="remove(item.product)" aria-label="Remove from cart">🗑️</button>
+    </div>
+  </div>
+
+  <div class="cart-summary" *ngIf="cartItems.length > 0">
+    <div class="total-row">
+      <span>Total to pay</span>
+      <span class="total-amount">{{ totalPrice | usdToIls }}</span>
+    </div>
+    <a routerLink="/checkout" class="checkout-btn">Proceed to checkout</a>
+  </div>
+</div>
