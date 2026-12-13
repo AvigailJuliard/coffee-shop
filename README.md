@@ -14,6 +14,10 @@
 
 </div>
 
+<p align="center">
+  <img src="./public/assets/demo/coffee-shop-demo.gif" alt="Coffee Shop demo" width="800">
+</p>
+
 > **עברית / English:** This README is available in both Hebrew and English.  
 > This guide applies equally to the RTL and LTR interfaces.
 
